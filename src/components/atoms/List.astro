@@ -35,6 +35,7 @@ const { variant = 'round', class: className } = Astro.props
   }
 
   [data-list-variant='angle'] :global(li::before) {
+    -webkit-clip-path: polygon(0 0, 100% 50%, 0 100%);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
     background-color: var(--color-brand-red);
     width: 0.45rem;
@@ -46,6 +47,7 @@ const { variant = 'round', class: className } = Astro.props
     width: 0.6rem;
     height: 0.6rem;
     background-color: var(--color-brand-red);
+    -webkit-clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
     clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
   }
 </style>

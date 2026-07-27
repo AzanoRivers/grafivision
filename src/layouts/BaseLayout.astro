@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import WhatsAppButton from "@/components/organisms/WhatsAppButton.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -72,7 +73,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#E8222B" />
+    <meta name="theme-color" content="#e30513" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -117,14 +118,6 @@ const jsonLd = {
     <!-- JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Fonts: preconnect + stylesheet (no preload — avoids unused-preload warning) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&family=Pacifico&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    />
-
     <ClientRouter />
   </head>
   <body
@@ -135,6 +128,7 @@ const jsonLd = {
   >
     <canvas id="cursor-trail" aria-hidden="true"></canvas>
     <slot />
+    <WhatsAppButton />
 
     <script>
       // ── Scroll reveal ────────────────────────────────────────────

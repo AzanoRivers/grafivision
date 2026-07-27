@@ -15,13 +15,13 @@ import { portfolioItems } from "@/lib/data/portfolio";
   <PageHero
     badge="Nuestro trabajo"
     title="Portafolio de proyectos"
-    subtitle="Más de 350 proyectos completados. Una selección de trabajos en offset, digital, gran formato, material POP y empaques."
+    subtitle="Una selección de trabajos en offset, digital, gran formato, material POP y empaques."
     image="/images/banner/banner-1-ia-no-redes.png"
   />
 
   <section class="bg-surface-base">
     <div class="container-content section-padding section-gap">
-      <PortfolioFilter client:load items={portfolioItems} />
+      <PortfolioFilter client:visible items={portfolioItems} />
     </div>
   </section>
 

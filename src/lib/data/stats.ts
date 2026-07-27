@@ -8,8 +8,8 @@ export const stats: StatItem[] = [
     icon: 'Award',
   },
   {
-    value: 9,
-    suffix: '+',
+    value: 5,
+    suffix: '',
     label: 'Tipos de servicio',
     icon: 'Layers',
   },

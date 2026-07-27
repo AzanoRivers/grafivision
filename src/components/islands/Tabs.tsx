@@ -20,8 +20,7 @@ export function Tabs({ tabs, defaultTab }: TabsProps) {
       {/* Tab list */}
       <div
         role="tablist"
-        className="flex gap-1 rounded-xl border p-1.5"
-        style={{ borderColor: 'var(--color-surface-border)', backgroundColor: 'var(--color-surface-raised)' }}
+        className="flex gap-1 rounded-xl border border-surface-border bg-surface-raised p-1.5"
       >
         {tabs.map((tab) => (
           <button
@@ -53,12 +52,7 @@ export function Tabs({ tabs, defaultTab }: TabsProps) {
           id={`tab-panel-${tab.id}`}
           aria-labelledby={`tab-${tab.id}`}
           hidden={active !== tab.id}
-          className="mt-6 rounded-xl border p-6 text-sm leading-relaxed"
-          style={{
-            borderColor: 'var(--color-surface-border)',
-            backgroundColor: 'var(--color-surface-raised)',
-            color: 'var(--color-text-secondary)',
-          }}
+          className="mt-6 rounded-xl border border-surface-border bg-surface-raised p-6 text-sm leading-relaxed text-text-secondary"
         >
           {tab.content}
         </div>

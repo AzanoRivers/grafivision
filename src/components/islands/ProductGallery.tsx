@@ -27,6 +27,11 @@ function Tile({ src, realIndex, onClick }: { src: string; realIndex: number; onC
     const el = btnRef.current
     if (!el) return
 
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -165,7 +170,7 @@ export function ProductGallery({ categories }: Props) {
   return (
     <>
       {/* ── Category tabs ─────────────────────────────────────────── */}
-      <div className={styles.tabs} role="tablist" aria-label="Categorías de productos">
+      <div className={`${styles.tabs} container-content section-padding`} role="tablist" aria-label="Categorías de productos">
         <button
           role="tab"
           aria-selected={activeCat === ALL_ID}

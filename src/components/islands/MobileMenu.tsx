@@ -1,24 +1,11 @@
 import { createPortal } from 'react-dom'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { NavItem } from '@/lib/types'
+import styles from './MobileMenu.module.css'
 
 interface MobileMenuProps {
   navItems: NavItem[]
 }
-
-const RAINBOW =
-  'linear-gradient(90deg,#E8222B 0%,#FF6B35 16%,#FFD700 33%,#22C55E 50%,#3B82F6 66%,#8B5CF6 83%,#EC4899 100%)'
-
-const SHEET_BG = [
-  'linear-gradient(145deg,',
-  'rgba(232,34,43,0.045) 0%,',
-  'rgba(255,107,53,0.03) 18%,',
-  'rgba(255,215,0,0.025) 36%,',
-  'rgba(34,197,94,0.025) 54%,',
-  'rgba(59,130,246,0.03) 72%,',
-  'rgba(139,92,246,0.035) 88%,',
-  'rgba(236,72,153,0.03) 100%),#FFFFFF',
-].join('')
 
 export function MobileMenu({ navItems }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
@@ -96,8 +83,7 @@ export function MobileMenu({ navItems }: MobileMenuProps) {
             {/* Backdrop — above header (z-9999) */}
             {open && (
               <div
-                className="fixed inset-0 bg-black/40 backdrop-blur-sm"
-                style={{ zIndex: 10000 }}
+                className="fixed inset-0 z-(--z-drawer-backdrop) bg-black/40 backdrop-blur-sm"
                 onClick={closeMenu}
                 aria-hidden="true"
               />
@@ -110,21 +96,20 @@ export function MobileMenu({ navItems }: MobileMenuProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Menú de navegación"
-              style={{ background: SHEET_BG, zIndex: 10001 }}
               className={[
-                'fixed bottom-0 left-0 right-0',
+                'fixed bottom-0 left-0 right-0 z-(--z-drawer-sheet)',
                 'flex flex-col',
                 'max-h-[88dvh]',
                 'rounded-t-3xl shadow-2xl overflow-hidden',
                 'transition-transform duration-300 ease-in-out',
+                styles.sheet,
                 open ? 'translate-y-0' : 'translate-y-full',
               ].join(' ')}
             >
               {/* Rainbow strip */}
               <div
                 aria-hidden="true"
-                className="h-[3px] w-full shrink-0"
-                style={{ background: RAINBOW }}
+                className={`h-(--size-hairline) w-full shrink-0 ${styles.rainbowStrip}`}
               />
 
               {/* Drag handle */}

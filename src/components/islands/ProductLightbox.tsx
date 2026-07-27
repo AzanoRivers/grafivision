@@ -129,13 +129,17 @@ export function ProductLightbox({ images, startIndex, onClose }: Props) {
     })
   }, [])
 
-  // Preload all images immediately — lightbox context means user intends to browse
+  // Precarga solo una ventana alrededor del índice inicial — con categorías
+  // grandes (ej. "Todos" con 150+ productos) precargar todo de golpe satura
+  // red/decode. El resto se resuelve con loading="lazy" en cada <img>.
   useEffect(() => {
-    images.forEach(src => {
+    const WINDOW = 3
+    for (let d = -WINDOW; d <= WINDOW; d++) {
+      const idx = ((startIndex + d) % images.length + images.length) % images.length
       const img = new window.Image()
-      img.src = src
-    })
-  }, [images])
+      img.src = images[idx]
+    }
+  }, [images, startIndex])
 
   const overlayRef    = useRef<HTMLDivElement>(null)
   const cardDoms      = useRef<Map<number, HTMLButtonElement>>(new Map())
@@ -361,7 +365,7 @@ export function ProductLightbox({ images, startIndex, onClose }: Props) {
                   src={src}
                   alt={`Producto ${realIdx + 1}`}
                   className={styles.img}
-                  loading="eager"
+                  loading={slot === 'active' || slot === 'prev' || slot === 'next' ? 'eager' : 'lazy'}
                   decoding="async"
                   onLoad={() => markLoaded(realIdx)}
                 />

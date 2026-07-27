@@ -1,7 +1,6 @@
 export const prerender = true
 
 import type { APIRoute } from 'astro'
-import { getCollection } from 'astro:content'
 import { portfolioItems } from '@/lib/data/portfolio'
 
 const SITE = 'https://grafivision.com.co'
@@ -19,7 +18,6 @@ const staticPages: SitemapEntry[] = [
   { url: '/nosotros',   priority: '0.8', changefreq: 'monthly' },
   { url: '/portafolio', priority: '0.9', changefreq: 'weekly' },
   { url: '/equipo',     priority: '0.7', changefreq: 'monthly' },
-  { url: '/blog',       priority: '0.8', changefreq: 'weekly' },
   { url: '/contacto',   priority: '0.8', changefreq: 'monthly' },
 ]
 
@@ -49,16 +47,7 @@ ${urls}
 }
 
 export const GET: APIRoute = async () => {
-  const blogPosts = await getCollection('blog')
-  const blogPages: SitemapEntry[] = blogPosts.map((post) => ({
-    url: `/blog/${post.id}`,
-    priority: post.data.featured ? '0.8' : '0.6',
-    changefreq: 'monthly',
-    lastmod: post.data.updatedDate?.toISOString().split('T')[0]
-      ?? post.data.pubDate.toISOString().split('T')[0],
-  }))
-
-  const allPages = [...staticPages, ...portfolioPages, ...blogPages]
+  const allPages = [...staticPages, ...portfolioPages]
 
   return new Response(buildXml(allPages), {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },

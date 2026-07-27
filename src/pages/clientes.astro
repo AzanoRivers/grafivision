@@ -1,9 +1,8 @@
-﻿---
+---
 import Divider from "@/components/atoms/Divider.astro";
 import CtaBanner from "@/components/organisms/CtaBanner.astro";
 import PageHero from "@/components/organisms/PageHero.astro";
 import StatsSection from "@/components/organisms/StatsSection.astro";
-import Testimonials from "@/components/organisms/Testimonials.astro";
 import Reveal from "@/components/transitions/Reveal.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 ---
@@ -26,7 +25,7 @@ import PageLayout from "@/layouts/PageLayout.astro";
       <div class="mx-auto max-w-3xl text-center">
         <Reveal>
           <span
-            class="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand-red"
+            class="mb-4 inline-block text-xs font-semibold uppercase tracking-label text-brand-red"
           >
             Nuestra relación con los clientes
           </span>
@@ -48,7 +47,7 @@ import PageLayout from "@/layouts/PageLayout.astro";
       <!-- Logos grid — pendiente agregar logos de clientes -->
       <Reveal delay={1} class="mt-16">
         <p
-          class="mb-8 text-center text-xs font-semibold uppercase tracking-[0.2em] text-text-muted"
+          class="mb-8 text-center text-xs font-semibold uppercase tracking-label text-text-muted"
         >
           Empresas que confían en nosotros
         </p>
@@ -69,8 +68,6 @@ import PageLayout from "@/layouts/PageLayout.astro";
       </Reveal>
     </div>
   </section>
-
-  <Testimonials />
 
   <StatsSection />
 

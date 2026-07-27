@@ -48,9 +48,8 @@ export function ContactForm() {
     'w-full rounded-lg border px-4 py-2.5 text-base bg-transparent text-text-primary placeholder-text-muted outline-none transition-colors focus:border-brand-red'
   const errorClass = 'mt-1 text-xs text-state-error'
 
-  const borderStyle = (hasError: boolean) => ({
-    borderColor: hasError ? 'var(--color-state-error)' : 'var(--color-surface-border)',
-  })
+  const borderClass = (hasError: boolean) =>
+    hasError ? 'border-state-error' : 'border-surface-border'
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
@@ -60,8 +59,7 @@ export function ContactForm() {
           <input
             {...register('name')}
             placeholder="Nombre completo *"
-            className={inputClass}
-            style={borderStyle(!!errors.name)}
+            className={[inputClass, borderClass(!!errors.name)].join(' ')}
             autoComplete="name"
           />
           {errors.name && <p className={errorClass}>{errors.name.message}</p>}
@@ -71,8 +69,7 @@ export function ContactForm() {
             {...register('email')}
             type="email"
             placeholder="Email *"
-            className={inputClass}
-            style={borderStyle(!!errors.email)}
+            className={[inputClass, borderClass(!!errors.email)].join(' ')}
             autoComplete="email"
           />
           {errors.email && <p className={errorClass}>{errors.email.message}</p>}
@@ -86,8 +83,7 @@ export function ContactForm() {
             {...register('phone')}
             type="tel"
             placeholder="Teléfono (opcional)"
-            className={inputClass}
-            style={borderStyle(false)}
+            className={[inputClass, borderClass(false)].join(' ')}
             autoComplete="tel"
           />
         </div>
@@ -95,8 +91,7 @@ export function ContactForm() {
           <input
             {...register('subject')}
             placeholder="Asunto *"
-            className={inputClass}
-            style={borderStyle(!!errors.subject)}
+            className={[inputClass, borderClass(!!errors.subject)].join(' ')}
           />
           {errors.subject && <p className={errorClass}>{errors.subject.message}</p>}
         </div>
@@ -108,20 +103,19 @@ export function ContactForm() {
           {...register('message')}
           rows={5}
           placeholder="¿En qué podemos ayudarte? *"
-          className={[inputClass, 'resize-none'].join(' ')}
-          style={borderStyle(!!errors.message)}
+          className={[inputClass, 'resize-none', borderClass(!!errors.message)].join(' ')}
         />
         {errors.message && <p className={errorClass}>{errors.message.message}</p>}
       </div>
 
       {/* Status messages */}
       {status === 'success' && (
-        <p className="rounded-lg border p-3 text-sm text-state-success" style={{ borderColor: 'var(--color-state-success)', backgroundColor: 'rgba(34,197,94,0.08)' }}>
+        <p className="rounded-lg border border-state-success bg-state-success/8 p-3 text-sm text-state-success">
           ✓ Mensaje enviado. Te contactamos pronto.
         </p>
       )}
       {status === 'error' && (
-        <p className="rounded-lg border p-3 text-sm text-state-error" style={{ borderColor: 'var(--color-state-error)', backgroundColor: 'rgba(239,68,68,0.08)' }}>
+        <p className="rounded-lg border border-state-error bg-state-error/8 p-3 text-sm text-state-error">
           ✕ Error al enviar. Intenta de nuevo o escríbenos directamente.
         </p>
       )}
@@ -129,8 +123,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="flex items-center justify-center gap-2 rounded-lg px-8 py-3 text-sm font-semibold text-white transition-all active:scale-95 disabled:opacity-60"
-        style={{ backgroundColor: 'var(--color-brand-red)' }}
+        className="flex items-center justify-center gap-2 rounded-lg px-8 py-3 text-sm font-semibold text-white bg-brand-red transition-all active:scale-95 disabled:opacity-60"
       >
         {status === 'sending' ? (
           <>

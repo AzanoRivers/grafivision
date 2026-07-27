@@ -28,7 +28,7 @@ export function Accordion({ items, allowMultiple = false }: AccordionProps) {
   }
 
   return (
-    <div className="divide-y" style={{ borderColor: 'var(--color-surface-border)' }}>
+    <div className="divide-y divide-surface-border">
       {items.map((item) => {
         const isOpen = openIds.has(item.id)
         return (
@@ -39,8 +39,10 @@ export function Accordion({ items, allowMultiple = false }: AccordionProps) {
               aria-expanded={isOpen}
               aria-controls={`accordion-panel-${item.id}`}
               id={`accordion-trigger-${item.id}`}
-              className="flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-semibold transition-colors duration-200"
-              style={{ color: isOpen ? 'var(--color-brand-red)' : 'var(--color-text-primary)' }}
+              className={[
+                'flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-semibold transition-colors duration-200',
+                isOpen ? 'text-brand-red' : 'text-text-primary',
+              ].join(' ')}
             >
               {item.title}
               <svg
@@ -51,11 +53,10 @@ export function Accordion({ items, allowMultiple = false }: AccordionProps) {
                 stroke="currentColor"
                 strokeWidth={2}
                 aria-hidden="true"
-                style={{
-                  flexShrink: 0,
-                  transition: 'transform 0.25s',
-                  transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                }}
+                className={[
+                  'shrink-0 transition-transform duration-200',
+                  isOpen ? 'rotate-180' : 'rotate-0',
+                ].join(' ')}
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
@@ -66,8 +67,7 @@ export function Accordion({ items, allowMultiple = false }: AccordionProps) {
               role="region"
               aria-labelledby={`accordion-trigger-${item.id}`}
               hidden={!isOpen}
-              className="pb-4 text-sm leading-relaxed"
-              style={{ color: 'var(--color-text-secondary)' }}
+              className="pb-4 text-sm leading-relaxed text-text-secondary"
             >
               {item.content}
             </div>

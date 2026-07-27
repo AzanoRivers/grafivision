@@ -44,14 +44,13 @@ export function Counter({ target, suffix = '', label, duration = 2000 }: Counter
   return (
     <div ref={ref} className="flex flex-col items-center gap-2 text-center">
       <div
-        className="font-display text-5xl xl:text-6xl font-bold tabular-nums"
-        style={{ color: 'var(--color-text-primary)' }}
+        className="font-display text-5xl xl:text-6xl font-bold tabular-nums text-text-primary"
         aria-label={`${target}${suffix} ${label}`}
       >
         <span>{value}</span>
         <span>{suffix}</span>
       </div>
-      <p className="text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>
+      <p className="text-sm font-medium uppercase tracking-wider text-text-muted">
         {label}
       </p>
     </div>

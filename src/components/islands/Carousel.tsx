@@ -79,7 +79,6 @@ export function Carousel({ slides, loop = true, autoplay = false, autoplayDelay 
             disabled={!loop && !canScrollPrev}
             aria-label="Anterior"
             className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-brand-red disabled:opacity-30"
-            style={{ ['--color-brand-red' as string]: 'var(--color-brand-red)' }}
           >
             <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 18l-6-6 6-6" />
@@ -105,11 +104,10 @@ export function Carousel({ slides, loop = true, autoplay = false, autoplayDelay 
                 type="button"
                 onClick={() => emblaApi?.scrollTo(i)}
                 aria-label={`Ir a slide ${i + 1}`}
-                className="h-1.5 rounded-full transition-all duration-300"
-                style={{
-                  width: selectedIndex === i ? '1.5rem' : '0.375rem',
-                  backgroundColor: selectedIndex === i ? 'var(--color-brand-red)' : 'var(--color-surface-muted)',
-                }}
+                className={[
+                  'h-1.5 rounded-full transition-all duration-300',
+                  selectedIndex === i ? 'w-6 bg-brand-red' : 'w-1.5 bg-surface-muted',
+                ].join(' ')}
               />
             ))}
           </div>

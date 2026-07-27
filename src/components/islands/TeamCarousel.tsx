@@ -49,7 +49,7 @@ export function TeamCarousel({ members, autoplay = true, autoplayDelay = 4500 }:
       {/* Viewport */}
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex gap-5">
-          {members.map((member) => (
+          {members.map((member, i) => (
             <div
               key={member.id}
               className="min-w-0 flex-none w-full md:w-[calc(50%-10px)] xl:w-[calc(33.333%-14px)]"
@@ -63,8 +63,9 @@ export function TeamCarousel({ members, autoplay = true, autoplayDelay = 4500 }:
                     width={360}
                     height={480}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                    decoding="async"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                    decoding={i === 0 ? 'sync' : 'async'}
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/80 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>

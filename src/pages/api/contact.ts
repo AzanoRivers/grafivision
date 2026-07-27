@@ -15,7 +15,7 @@ function isValidEmail(email: string): boolean {
 function buildHtml(data: ContactPayload): string {
   return `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#111">
-      <div style="background:#E8222B;padding:24px 32px">
+      <div style="background:#e30513;padding:24px 32px">
         <h1 style="color:#fff;margin:0;font-size:20px">Nuevo mensaje de contacto</h1>
         <p style="color:rgba(255,255,255,0.8);margin:4px 0 0;font-size:14px">GrafiVisión · grafivision.com.co</p>
       </div>
@@ -24,7 +24,7 @@ function buildHtml(data: ContactPayload): string {
           <tr><td style="padding:8px 0;color:#737373;font-size:13px;width:100px">Nombre</td>
               <td style="padding:8px 0;font-weight:600">${data.name}</td></tr>
           <tr><td style="padding:8px 0;color:#737373;font-size:13px">Email</td>
-              <td style="padding:8px 0"><a href="mailto:${data.email}" style="color:#E8222B">${data.email}</a></td></tr>
+              <td style="padding:8px 0"><a href="mailto:${data.email}" style="color:#e30513">${data.email}</a></td></tr>
           ${data.phone ? `<tr><td style="padding:8px 0;color:#737373;font-size:13px">Teléfono</td>
               <td style="padding:8px 0">${data.phone}</td></tr>` : ''}
           <tr><td style="padding:8px 0;color:#737373;font-size:13px">Asunto</td>
@@ -35,7 +35,7 @@ function buildHtml(data: ContactPayload): string {
         <p style="white-space:pre-wrap;line-height:1.6;margin:0">${data.message}</p>
       </div>
       <p style="text-align:center;color:#737373;font-size:12px;padding:16px">
-        GrafiVisión · Colombia · <a href="https://grafivision.com.co" style="color:#E8222B">grafivision.com.co</a>
+        GrafiVisión · Colombia · <a href="https://grafivision.com.co" style="color:#e30513">grafivision.com.co</a>
       </p>
     </div>
   `

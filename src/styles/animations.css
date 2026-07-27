@@ -404,6 +404,7 @@
 
 @utility animate-fade-up {
   animation: fade-up 0.6s var(--ease-smooth) both;
+  animation-delay: var(--stagger-delay, 0ms);
 }
 
 @utility animate-fade-down {

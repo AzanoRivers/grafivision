@@ -1,0 +1,18 @@
+.sheet {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(232, 34, 43, 0.045) 0%,
+      rgba(255, 107, 53, 0.03) 18%,
+      rgba(255, 215, 0, 0.025) 36%,
+      rgba(34, 197, 94, 0.025) 54%,
+      rgba(59, 130, 246, 0.03) 72%,
+      rgba(139, 92, 246, 0.035) 88%,
+      rgba(236, 72, 153, 0.03) 100%
+    ),
+    #ffffff;
+}
+
+.rainbowStrip {
+  background: var(--gradient-rainbow);
+}

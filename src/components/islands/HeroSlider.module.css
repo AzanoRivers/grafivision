@@ -1,0 +1,88 @@
+.sectionBg {
+  background: var(--gradient-hero-soft);
+}
+
+.bgLayer {
+  z-index: 0;
+}
+.bgLayer[data-exiting] {
+  z-index: 1;
+}
+.bgLayer[data-active] {
+  z-index: 2;
+}
+.bgLayer[data-hidden] {
+  opacity: 0;
+}
+
+.bottomFade {
+  z-index: 3;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.93) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.rainbowStrip {
+  background: var(--gradient-rainbow);
+}
+
+.rainbowStripAccent {
+  z-index: 5;
+}
+
+.dotActive {
+  background: var(--gradient-rainbow);
+}
+
+/* animation-duration debe coincidir con la constante INTERVAL de HeroSlider.tsx */
+.progressBar {
+  background: var(--gradient-rainbow);
+  animation: slider-progress 5800ms linear both;
+}
+
+.skeleton {
+  background: var(--gradient-hero-soft);
+  opacity: 1;
+  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.skeleton[data-out] {
+  opacity: 0;
+}
+
+.shimmerSweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 34, 43, 0.05) 30%,
+    rgba(139, 92, 246, 0.08) 50%,
+    rgba(59, 130, 246, 0.05) 70%,
+    transparent 100%
+  );
+  animation: sk-glint 2.4s ease-in-out infinite;
+}
+
+.spinnerWrap {
+  z-index: 1;
+}
+
+.spinnerSvg {
+  animation: breathe-scale 3.2s ease-in-out infinite;
+}
+
+.arcOuter {
+  animation: spin 3s linear infinite reverse;
+  transform-origin: 44px 44px;
+}
+
+.arcMiddle {
+  animation: spin 2s linear infinite;
+  transform-origin: 44px 44px;
+}
+
+.arcInner {
+  animation: spin 1.3s linear infinite reverse;
+  transform-origin: 44px 44px;
+}
+
+.progressPlaceholder {
+  background: var(--gradient-rainbow);
+  opacity: 0.2;
+}

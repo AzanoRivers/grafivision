@@ -29,7 +29,7 @@ const {
     <div class="grid grid-cols-1 gap-12 xl:grid-cols-2 xl:gap-20 xl:items-center">
       <!-- Left: text -->
       <Reveal>
-        <span class="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
+        <span class="mb-3 inline-block text-xs font-semibold uppercase tracking-label text-brand-red">
           Habilidades
         </span>
         <h2 class="font-display text-3xl font-bold text-text-primary xl:text-4xl mb-5">
@@ -52,9 +52,8 @@ const {
               </div>
               <div class="h-1.5 overflow-hidden rounded-full bg-surface-muted">
                 <div
-                  class="skill-bar h-full rounded-full bg-brand-red"
+                  class="skill-bar h-full w-0 rounded-full bg-brand-red"
                   data-value={skill.value}
-                  style="width: 0%"
                   role="progressbar"
                   aria-valuenow={skill.value}
                   aria-valuemin={0}

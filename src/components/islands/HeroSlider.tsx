@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import styles from './HeroSlider.module.css'
 
 /**
  * Architecture: no React `key` changes on the animation div.
@@ -32,9 +33,6 @@ const slides: Slide[] = [
 const INTERVAL = 5800
 const ENTER_MS = 750
 const CLEAR_MS = ENTER_MS + 200
-
-const RAINBOW = 'linear-gradient(90deg, #E8222B 0%, #FF6B35 16%, #FFD700 33%, #22C55E 50%, #3B82F6 66%, #8B5CF6 83%, #EC4899 100%)'
-const SECTION_BG = 'linear-gradient(135deg, #fff5f5 0%, #fff9f0 25%, #f0fff4 50%, #f0f0ff 75%, #fff5fb 100%)'
 
 // Module-level image cache — persists across re-renders
 const imageCache = new Set<string>()
@@ -133,20 +131,16 @@ export function HeroSlider() {
     return () => clearTimeout(t)
   }, [prev])
 
+  // Solo se precarga el slide 0 al montar. Los demás se cargan justo antes
+  // de mostrarse vía el preload-and-await de goTo() — evita descargar los
+  // 4 slides (x2 con mobileImage) de golpe en el primer render.
   useEffect(() => {
-    slides.forEach((s, i) => {
-      const toLoad = s.mobileImage ? [s.image, s.mobileImage] : [s.image]
-      Promise.all(toLoad.map(preloadImage)).then(() => {
-        setImagesReady(r => {
-          const next = [...r]
-          next[i] = true
-          return next
-        })
-        if (i === 0) {
-          setSkeletonOut(true)
-          setTimeout(() => setSkeletonGone(true), 750)
-        }
-      })
+    const first = slides[0]
+    const toLoad = first.mobileImage ? [first.image, first.mobileImage] : [first.image]
+    Promise.all(toLoad.map(preloadImage)).then(() => {
+      setImagesReady(r => r.map((v, i) => i === 0 ? true : v))
+      setSkeletonOut(true)
+      setTimeout(() => setSkeletonGone(true), 750)
     })
   }, [])
 
@@ -169,9 +163,8 @@ export function HeroSlider() {
     <section
       ref={sectionRef}
       data-glow-exclude
-      className="group relative flex min-h-[calc(100dvh-4rem)] xl:min-h-[calc(100dvh-5rem)] items-center justify-center overflow-hidden"
+      className={`group relative flex min-h-[calc(100dvh-4rem)] xl:min-h-[calc(100dvh-5rem)] items-center justify-center overflow-hidden ${styles.sectionBg}`}
       aria-label="Hero — GrafiVisión"
-      style={{ background: SECTION_BG }}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
     >
@@ -186,11 +179,10 @@ export function HeroSlider() {
             <div
               key={s.image}
               aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                zIndex: isActive ? 2 : isExiting ? 1 : 0,
-                opacity: (isIdle || (isActive && !imagesReady[i])) ? 0 : undefined,
-              }}
+              className={`absolute inset-0 ${styles.bgLayer}`}
+              data-active={isActive || undefined}
+              data-exiting={isExiting || undefined}
+              data-hidden={(isIdle || (isActive && !imagesReady[i])) || undefined}
             >
               <div
                 ref={el => { animDivRefs.current[i] = el }}
@@ -202,7 +194,7 @@ export function HeroSlider() {
                   width="1440"
                   height="900"
                   className="hidden xl:block h-full w-full object-cover object-top"
-                  loading="eager"
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : 'auto'}
                   decoding={i === 0 ? 'sync' : 'async'}
                 />
@@ -213,7 +205,7 @@ export function HeroSlider() {
                     width="750"
                     height="1334"
                     className="block xl:hidden h-full w-full object-cover object-center"
-                    loading="eager"
+                    loading={i === 0 ? 'eager' : 'lazy'}
                     fetchPriority={i === 0 ? 'high' : 'auto'}
                     decoding={i === 0 ? 'sync' : 'async'}
                   />
@@ -227,15 +219,13 @@ export function HeroSlider() {
       {/* ── White fade at bottom — contrast for controls ─────────── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 z-[3] h-40"
-        style={{ background: 'linear-gradient(to top, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.0) 100%)' }}
+        className={`pointer-events-none absolute bottom-0 left-0 right-0 h-40 ${styles.bottomFade}`}
       />
 
       {/* ── Rainbow accent strip ──────────────────────────────────── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 z-[5] h-[3px]"
-        style={{ background: RAINBOW }}
+        className={`pointer-events-none absolute bottom-0 left-0 right-0 h-(--size-hairline) ${styles.rainbowStrip} ${styles.rainbowStripAccent}`}
       />
 
       {/* ── Arrow: Previous ─────────────────────────────────────── */}
@@ -279,9 +269,8 @@ export function HeroSlider() {
                 onClick={() => goTo(i, i > current ? 'ltr' : 'rtl')}
                 className={[
                   'h-1.5 rounded-full transition-all duration-500',
-                  i === current ? 'w-8' : 'w-3 bg-gray-400/50 hover:bg-gray-500/60',
+                  i === current ? `w-8 ${styles.dotActive}` : 'w-3 bg-gray-400/50 hover:bg-gray-500/60',
                 ].join(' ')}
-                style={i === current ? { background: RAINBOW } : undefined}
               />
             ))}
           </div>
@@ -293,11 +282,7 @@ export function HeroSlider() {
       <div
         key={`p-${current}`}
         aria-hidden="true"
-        className="absolute top-0 left-0 z-10 h-0.5 w-full origin-left"
-        style={{
-          background: RAINBOW,
-          animation: `slider-progress ${INTERVAL}ms linear both`,
-        }}
+        className={`absolute top-0 left-0 z-10 h-0.5 w-full origin-left ${styles.progressBar}`}
       />
 
       {/* ── Loading skeleton ─────────────────────────────────────────
@@ -305,31 +290,20 @@ export function HeroSlider() {
       {!skeletonGone && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
-          style={{
-            background: SECTION_BG,
-            opacity: skeletonOut ? 0 : 1,
-            transition: 'opacity 600ms cubic-bezier(0.4,0,0.2,1)',
-          }}
+          className={`pointer-events-none absolute inset-0 z-30 overflow-hidden ${styles.skeleton}`}
+          data-out={skeletonOut || undefined}
         >
           {/* Rainbow shimmer sweep */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg,transparent 0%,rgba(232,34,43,0.05) 30%,rgba(139,92,246,0.08) 50%,rgba(59,130,246,0.05) 70%,transparent 100%)',
-              animation: 'sk-glint 2.4s ease-in-out infinite',
-            }}
-          />
+          <div className={`absolute inset-0 ${styles.shimmerSweep}`} />
 
           {/* ── Rainbow spinner ─────────────────────────────────────── */}
-          <div className="absolute inset-0 flex items-center justify-center" style={{ zIndex: 1 }}>
+          <div className={`absolute inset-0 flex items-center justify-center ${styles.spinnerWrap}`}>
             <svg
               width="88" height="88" viewBox="0 0 88 88"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-              style={{ animation: 'breathe-scale 3.2s ease-in-out infinite' }}
+              className={styles.spinnerSvg}
             >
               <defs>
                 {/* Outer arc: violet → magenta */}
@@ -340,7 +314,7 @@ export function HeroSlider() {
                 </linearGradient>
                 {/* Middle arc: red → orange → yellow */}
                 <linearGradient id="sk-g2" x1="88" y1="0" x2="0" y2="88" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%"   stopColor="#E8222B" />
+                  <stop offset="0%"   stopColor="#e30513" />
                   <stop offset="55%"  stopColor="#FF6B35" />
                   <stop offset="100%" stopColor="#FFD700" stopOpacity="0" />
                 </linearGradient>
@@ -373,7 +347,7 @@ export function HeroSlider() {
                 strokeLinecap="round"
                 strokeDasharray="160 79"
                 filter="url(#sk-glow)"
-                style={{ animation: 'spin 3s linear infinite reverse', transformOrigin: '44px 44px' }}
+                className={styles.arcOuter}
               />
 
               {/* Middle arc — red/orange/yellow, medium CW, 240° arc */}
@@ -384,7 +358,7 @@ export function HeroSlider() {
                 strokeLinecap="round"
                 strokeDasharray="118 58"
                 filter="url(#sk-glow)"
-                style={{ animation: 'spin 2s linear infinite', transformOrigin: '44px 44px' }}
+                className={styles.arcMiddle}
               />
 
               {/* Inner arc — blue/green, fast CCW, 240° arc */}
@@ -395,7 +369,7 @@ export function HeroSlider() {
                 strokeLinecap="round"
                 strokeDasharray="75 38"
                 filter="url(#sk-glow)"
-                style={{ animation: 'spin 1.3s linear infinite reverse', transformOrigin: '44px 44px' }}
+                className={styles.arcInner}
               />
 
               {/* Center dot — warm gradient */}
@@ -412,10 +386,10 @@ export function HeroSlider() {
           </div>
 
           {/* Top progress bar placeholder */}
-          <div className="absolute top-0 left-0 h-0.5 w-full" style={{ background: RAINBOW, opacity: 0.2 }} />
+          <div className={`absolute top-0 left-0 h-0.5 w-full ${styles.progressPlaceholder}`} />
 
           {/* Rainbow strip */}
-          <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: RAINBOW }} />
+          <div className={`absolute bottom-0 left-0 right-0 h-(--size-hairline) ${styles.rainbowStrip}`} />
         </div>
       )}
     </section>

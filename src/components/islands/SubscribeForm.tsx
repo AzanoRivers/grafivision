@@ -28,7 +28,7 @@ export function SubscribeForm({
 
   if (done) {
     return (
-      <p className="text-sm font-medium" style={{ color: 'var(--color-state-success)' }}>
+      <p className="text-sm font-medium text-state-success">
         ✓ ¡Suscrito! Te mantendremos al tanto.
       </p>
     )
@@ -42,18 +42,19 @@ export function SubscribeForm({
           type="email"
           placeholder={placeholder}
           autoComplete="email"
-          className="w-full rounded-lg border px-4 py-2.5 text-base bg-transparent text-white placeholder-white/50 outline-none transition-colors focus:border-white"
-          style={{ borderColor: errors.email ? 'var(--color-state-error)' : 'rgba(255,255,255,0.35)' }}
+          className={[
+            'w-full rounded-lg border px-4 py-2.5 text-base bg-transparent text-white placeholder-white/50 outline-none transition-colors focus:border-white',
+            errors.email ? 'border-state-error' : 'border-white/35',
+          ].join(' ')}
         />
         {errors.email && (
-          <p className="mt-1 text-xs" style={{ color: 'var(--color-state-error)' }}>{errors.email.message}</p>
+          <p className="mt-1 text-xs text-state-error">{errors.email.message}</p>
         )}
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="shrink-0 rounded-lg px-6 py-2.5 text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
-        style={{ backgroundColor: 'var(--color-brand-red)' }}
+        className="shrink-0 rounded-lg px-6 py-2.5 text-sm font-semibold text-white bg-brand-red transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
       >
         {isSubmitting ? '…' : buttonLabel}
       </button>

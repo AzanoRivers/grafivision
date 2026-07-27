@@ -1,4 +1,4 @@
-/* Assets para la página /componentes (showcase local — solo desarrollo) */
+/* Assets para la página /examples (showcase local — solo desarrollo, noindex) */
 
 export const SHOWCASE_IMAGES = {
   portfolio: Array.from({ length: 20 }, (_, i) => `/images/portfolio/Foto-${i + 1}.webp`),

@@ -21,7 +21,7 @@ const {
 
 <section
   class:list={[
-    "relative flex items-center overflow-hidden bg-[#0e0002] py-20 xl:py-28",
+    "relative flex items-center overflow-hidden bg-dark-hero py-20 xl:py-28",
     className,
   ]}
 >
@@ -32,8 +32,7 @@ const {
       alt=""
       width={1440}
       height={400}
-      class="absolute w-full object-cover opacity-45 will-change-transform"
-      style="top:-40%;height:180%"
+      class="absolute w-full object-cover opacity-45 will-change-transform parallax-offset"
       loading="eager"
       fetchpriority="high"
       data-parallax-img
@@ -41,7 +40,7 @@ const {
     />
     <!-- Layer 1: main legibility gradient — warm crimson-dark, fades right -->
     <div
-      class="absolute inset-0 bg-linear-to-r from-[#0e0002]/92 via-[#0e0002]/58 to-[#0e0002]/12"
+      class="absolute inset-0 bg-linear-to-r from-dark-hero/92 via-dark-hero/58 to-dark-hero/12"
     >
     </div>
     <!-- Layer 2: brand-red bottom warmth — bridges to light sections below -->

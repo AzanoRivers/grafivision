@@ -29,16 +29,29 @@ import { Counter } from '@/components/islands/Counter'
 import { Tabs } from '@/components/islands/Tabs'
 import { SubscribeForm } from '@/components/islands/SubscribeForm'
 import { ContactForm } from '@/components/islands/ContactForm'
+import { HeroSlider } from '@/components/islands/HeroSlider'
+import { TeamCarousel } from '@/components/islands/TeamCarousel'
+import { VideoGallery } from '@/components/islands/VideoGallery'
 
 // Organisms
 import Hero from '@/components/organisms/Hero.astro'
+import Header from '@/components/organisms/Header.astro'
+import Footer from '@/components/organisms/Footer.astro'
 import MapEmbed from '@/components/organisms/MapEmbed.astro'
+import PageHero from '@/components/organisms/PageHero.astro'
+import CtaBanner from '@/components/organisms/CtaBanner.astro'
+import AboutPreview from '@/components/organisms/AboutPreview.astro'
+import AboutStory from '@/components/organisms/AboutStory.astro'
+import ValuesSection from '@/components/organisms/ValuesSection.astro'
 import ServicesGrid from '@/components/organisms/ServicesGrid.astro'
 import SkillsSection from '@/components/organisms/SkillsSection.astro'
 import StatsSection from '@/components/organisms/StatsSection.astro'
 import SubscribeBar from '@/components/organisms/SubscribeBar.astro'
 import Testimonials from '@/components/organisms/Testimonials.astro'
 import PortfolioGrid from '@/components/organisms/PortfolioGrid.astro'
+import TeamSection from '@/components/organisms/TeamSection.astro'
+import ProductsSection from '@/components/organisms/ProductsSection.astro'
+import ContactSection from '@/components/organisms/ContactSection.astro'
 
 // Data
 import { SHOWCASE_IMAGES, SHOWCASE_VIDEOS } from '@/lib/showcase-assets'
@@ -62,11 +75,16 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
   src,
   alt: `Proyecto de portafolio ${i + 1}`,
 }))
+
+const demoVideos = [
+  { src: SHOWCASE_VIDEOS.hero, label: 'Proceso de producción 1' },
+  { src: SHOWCASE_VIDEOS.process, label: 'Proceso de producción 2' },
+]
 ---
 
 <PageLayout
-  title="Componentes · Showcase"
-  description="Biblioteca visual de componentes GrafiVisión. Paleta, tipografía, botones, cards, formularios y secciones."
+  title="Examples · Component Library"
+  description="Biblioteca interna de componentes GrafiVisión. Solo para desarrollo — no indexada."
   noindex
 >
   <!-- ─── HERO ─────────────────────────────────────────────── -->
@@ -84,14 +102,15 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
       <Text as="h4" class="mb-5">Colores de Marca</Text>
       <div class="flex flex-wrap gap-3">
         {[
-          { token: 'brand-red',    hex: '#E8222B', label: 'Brand Red' },
+          { token: 'brand-red',    hex: '#e30513', label: 'Brand Red' },
           { token: 'brand-orange', hex: '#FF6B2C', label: 'Brand Orange' },
           { token: 'brand-pink',   hex: '#FF2D6B', label: 'Brand Pink' },
         ].map((c) => (
           <div class="flex flex-col items-center gap-2">
             <div
+              data-swatch
               class="h-16 w-16 rounded-xl shadow-md"
-              style={`background-color: ${c.hex}`}
+              style={`--swatch-color: ${c.hex}`}
               title={c.token}
             />
             <span class="text-xs text-text-muted">{c.label}</span>
@@ -109,8 +128,9 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
         ].map((c) => (
           <div class="flex flex-col items-center gap-2">
             <div
+              data-swatch
               class="h-16 w-16 rounded-xl border border-surface-border shadow-md"
-              style={`background-color: ${c.hex}`}
+              style={`--swatch-color: ${c.hex}`}
               title={c.hex}
             />
             <span class="text-xs text-text-muted">{c.label}</span>
@@ -221,6 +241,7 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
       <Badge variant="success">Entregado</Badge>
       <Badge variant="muted">Archivado</Badge>
       <Badge variant="default">Default</Badge>
+      <Badge variant="rainbow">Destacado</Badge>
     </div>
     <div class="flex flex-wrap gap-2">
       <TagItem label="Branding" count={12} href="#" />
@@ -231,9 +252,9 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
     </div>
   </SectionLayout>
 
-  <!-- ─── 6. BLOCKQUOTE & META ──────────────────────────────── -->
+  <!-- ─── 6. BLOCKQUOTE & META DE CONTENIDO ─────────────────── -->
   <SectionLayout>
-    <Text as="label" class="mb-4 block">06 — Blockquote & PostMeta</Text>
+    <Text as="label" class="mb-4 block">06 — Blockquote & Meta de contenido</Text>
     <Text as="h2" class="mb-8">Componentes de Contenido</Text>
     <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
       <div class="flex flex-col gap-6">
@@ -309,21 +330,11 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
     </div>
   </SectionLayout>
 
-  <!-- ─── 12. VIDEO ────────────────────────────────────────── -->
+  <!-- ─── 12. VIDEO GALLERY ────────────────────────────────── -->
   <SectionLayout class="bg-surface-raised">
-    <Text as="label" class="mb-4 block">12 — Video</Text>
-    <Text as="h2" class="mb-8">Nuestras máquinas</Text>
-    <div class="max-w-3xl overflow-hidden rounded-xl">
-      <video
-        src={SHOWCASE_VIDEOS.hero}
-        controls
-        preload="metadata"
-        class="w-full rounded-xl"
-        aria-label="Video de maquinaria GrafiVisión"
-      >
-        Tu navegador no soporta video HTML5.
-      </video>
-    </div>
+    <Text as="label" class="mb-4 block">12 — Video Gallery</Text>
+    <Text as="h2" class="mb-8">Galería de video con lightbox</Text>
+    <VideoGallery client:visible videos={demoVideos} />
   </SectionLayout>
 
   <!-- ─── 13. PORTFOLIO CARDS ──────────────────────────────── -->
@@ -374,10 +385,10 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
   <!-- ─── 15. SERVICE ITEMS ────────────────────────────────── -->
   <ServicesGrid />
 
-  <!-- ─── 16. TEAM CARDS ───────────────────────────────────── -->
+  <!-- ─── 16. TEAM CARDS (estáticas) ───────────────────────── -->
   <SectionLayout class="bg-surface-raised">
     <Text as="label" class="mb-4 block">16 — Team Member Cards</Text>
-    <Text as="h2" class="mb-8">Equipo</Text>
+    <Text as="h2" class="mb-8">Equipo (grid estático)</Text>
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
       {teamMembers.map((member) => (
         <TeamMemberCard {...member} />
@@ -433,5 +444,73 @@ const carouselSlides = SHOWCASE_IMAGES.portfolio.slice(0, 6).map((src, i) => ({
 
   <!-- ─── 24. SUBSCRIBE BAR ────────────────────────────────── -->
   <SubscribeBar />
+
+  <!-- ─── 25. HERO SLIDER (interactivo, el del home real) ──── -->
+  <SectionLayout class="bg-surface-raised !p-0">
+    <Text as="label" class="mb-4 block px-4 pt-8 xl:px-12">25 — Hero Slider (interactivo)</Text>
+    <HeroSlider client:load />
+  </SectionLayout>
+
+  <!-- ─── 26. HEADER (incluye Mobile Menu) ─────────────────── -->
+  <SectionLayout>
+    <Text as="label" class="mb-4 block">26 — Header (con Mobile Menu embebido)</Text>
+    <Text as="h2" class="mb-8">Encabezado del sitio</Text>
+    <div class="rounded-2xl border border-surface-border overflow-hidden">
+      <Header />
+    </div>
+  </SectionLayout>
+
+  <!-- ─── 27. PAGE HERO ─────────────────────────────────────── -->
+  <SectionLayout class="bg-surface-raised !p-0">
+    <Text as="label" class="mb-4 block px-4 pt-8 xl:px-12">27 — Page Hero (banner de página interior)</Text>
+    <PageHero
+      badge="Ejemplo"
+      title="Título de página interior"
+      subtitle="Subtítulo de ejemplo para el banner de páginas como Nosotros, Servicios, Tecnología, etc."
+      image={SHOWCASE_IMAGES.brand[0]}
+    />
+  </SectionLayout>
+
+  <!-- ─── 28. ABOUT PREVIEW ─────────────────────────────────── -->
+  <AboutPreview image={SHOWCASE_IMAGES.brand[0]} />
+
+  <!-- ─── 29. ABOUT STORY (timeline) ────────────────────────── -->
+  <AboutStory />
+
+  <!-- ─── 30. VALUES SECTION ────────────────────────────────── -->
+  <ValuesSection />
+
+  <!-- ─── 31. TEAM CAROUSEL (real, usado en /equipo) ────────── -->
+  <SectionLayout class="bg-surface-raised">
+    <Text as="label" class="mb-4 block">31 — Team Carousel</Text>
+    <Text as="h2" class="mb-8">Carrusel de equipo (embla)</Text>
+    <TeamCarousel client:visible members={teamMembers} />
+  </SectionLayout>
+
+  <!-- ─── 32. TEAM SECTION (organismo completo) ─────────────── -->
+  <TeamSection />
+
+  <!-- ─── 33. PRODUCTS SECTION (ProductGallery + Lightbox) ──── -->
+  <SectionLayout class="!p-0">
+    <Text as="label" class="mb-4 block px-4 pt-8 xl:px-12">33 — Products Section (galería infinita + lightbox)</Text>
+    <ProductsSection />
+  </SectionLayout>
+
+  <!-- ─── 34. CONTACT SECTION (organismo completo) ──────────── -->
+  <ContactSection />
+
+  <!-- ─── 35. CTA BANNER ─────────────────────────────────────── -->
+  <CtaBanner />
+
+  <!-- ─── 36. FOOTER ─────────────────────────────────────────── -->
+  <SectionLayout class="!p-0">
+    <Text as="label" class="mb-4 block px-4 pt-8 xl:px-12">36 — Footer</Text>
+    <Footer />
+  </SectionLayout>
+
+  <!--
+    Nota: el botón flotante de WhatsApp (WhatsAppButton) se renderiza
+    globalmente desde BaseLayout.astro — ya es visible en esta misma página.
+  -->
 
 </PageLayout>

@@ -41,36 +41,4 @@ export const services: Service[] = [
     icon: 'Package',
     featured: false,
   },
-  {
-    id: 'rigidos',
-    title: 'Impresión en Rígidos',
-    description:
-      'Impresión directa sobre sustratos rígidos de gran formato con el Roland EU-1000MF. Materiales de hasta 2440 mm × 1220 mm con alta precisión de color.',
-    icon: 'Layers',
-    featured: false,
-  },
-  {
-    id: 'screen',
-    title: 'Serigrafía',
-    description:
-      'Impresión serigráfica para textiles, piezas especiales y materiales no convencionales. Ideal para producciones que requieren tintas de alta opacidad y durabilidad.',
-    icon: 'Grid',
-    featured: false,
-  },
-  {
-    id: 'acabados',
-    title: 'Acabados y Terminados',
-    description:
-      'Troquelado, plastificado, plegado, ruteado, refilado, ensamblaje y acabados manuales. El toque final que eleva la calidad de cada pieza impresa.',
-    icon: 'Scissors',
-    featured: false,
-  },
-  {
-    id: 'distribucion',
-    title: 'Distribución e Instalación',
-    description:
-      'Distribución, instalación y retiro de material publicitario en todo el territorio nacional. Contamos con personal certificado para trabajo en alturas.',
-    icon: 'Truck',
-    featured: false,
-  },
 ]

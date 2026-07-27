@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
+import type { CSSProperties } from 'react'
 import styles from './VideoGallery.module.css'
 import { VideoModal, type VideoItem } from './VideoModal'
 
@@ -94,7 +95,7 @@ function VideoCard({ video, index, onClick }: VideoCardProps) {
 
   return (
     <article
-      style={{ animationDelay: staggerDelay }}
+      style={{ '--stagger-delay': staggerDelay } as CSSProperties}
       className={styles.cardWrapper}
     >
       <button

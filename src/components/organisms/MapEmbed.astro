@@ -29,11 +29,12 @@ const {
   </div>
 ) : (
   <div
+    data-map-fallback
     class:list={[
       'flex items-center justify-center rounded-xl border border-surface-border bg-surface-raised text-text-muted text-sm',
       className,
     ]}
-    style={`height: ${height}`}
+    style={`--map-height: ${height}`}
   >
     <div class="text-center p-8">
       <svg class="mx-auto mb-3 h-8 w-8 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -45,3 +46,9 @@ const {
     </div>
   </div>
 )}
+
+<style>
+  [data-map-fallback] {
+    height: var(--map-height);
+  }
+</style>

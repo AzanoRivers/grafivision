@@ -1,4 +1,5 @@
 import type { PortfolioCategory, PortfolioItem } from '@/lib/types';
+import type { CSSProperties } from 'react';
 import { useCallback, useState } from 'react';
 
 interface PortfolioFilterProps {
@@ -99,7 +100,7 @@ export function PortfolioFilter({ items }: PortfolioFilterProps) {
             key={item.slug}
             href={`/portafolio/${item.slug}`}
             className="group relative block overflow-hidden rounded-2xl bg-surface-raised ring-1 ring-surface-border animate-fade-up"
-            style={{ animationDelay: `${i * 55}ms` }}
+            style={{ '--stagger-delay': `${i * 55}ms` } as CSSProperties}
             aria-label={`Ver proyecto: ${item.title}`}
           >
             {/* Image */}
@@ -110,8 +111,9 @@ export function PortfolioFilter({ items }: PortfolioFilterProps) {
                 width={600}
                 height={450}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                loading="lazy"
-                decoding="async"
+                loading={i < 4 ? 'eager' : 'lazy'}
+                fetchPriority={i < 4 ? 'high' : 'auto'}
+                decoding={i < 4 ? 'sync' : 'async'}
               />
             </div>
 

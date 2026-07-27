@@ -26,11 +26,14 @@
   --color-dark-overlay:     #222222;
   --color-dark-border:      #2E2E2E;
   --color-dark-muted:       #3D3D3D;
+  --color-dark-hero:        #0e0002;
 
-  /* ─── Light aliases (kept for backwards compat) ─── */
-  --color-light-base:       #F8F8F8;
-  --color-light-raised:     #FFFFFF;
-  --color-light-border:     #E4E4E4;
+  /* ─── Decorative accents (rainbow badge, etc.) ────── */
+  --color-accent-purple:    #8B5CF6;
+
+  /* ─── Brand de terceros (WhatsApp) ─────────────────── */
+  --color-whatsapp:         #25D366;
+  --color-whatsapp-dark:    #1DA851;
 
   /* ─── Text (Light Theme) ────────────────────────── */
   --color-text-primary:     #111111;
@@ -51,6 +54,7 @@
   --font-logo:    'Bodoni Moda', Georgia, serif;
 
   /* ─── Font Sizes ───────────────────────────────────── */
+  --text-2xs:  0.625rem;
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
   --text-base: 1rem;
@@ -67,6 +71,7 @@
   --spacing-section-sm: 3rem;
   --spacing-section:    5rem;
   --spacing-section-lg: 8rem;
+  --size-hairline:      3px;
 
   /* ─── Border Radius ────────────────────────────────── */
   --radius-sm:   0.25rem;
@@ -78,9 +83,11 @@
 
   /* ─── Shadows ──────────────────────────────────────── */
   /* ─── Brand Gradients ───────────────────────────── */
-  --gradient-warm:     linear-gradient(135deg, #e30513 0%, #FF6B35 100%);
-  --gradient-rainbow:  linear-gradient(90deg, #e30513 0%, #FF6B35 16%, #FFD700 33%, #22C55E 50%, #3B82F6 66%, #8B5CF6 83%, #EC4899 100%);
-  --gradient-aurora:   linear-gradient(135deg, #FF6B35 0%, #8B5CF6 100%);
+  --gradient-warm:      linear-gradient(135deg, #e30513 0%, #FF6B35 100%);
+  --gradient-rainbow:   linear-gradient(90deg, #e30513 0%, #FF6B35 16%, #FFD700 33%, #22C55E 50%, #3B82F6 66%, #8B5CF6 83%, #EC4899 100%);
+  --gradient-aurora:    linear-gradient(135deg, #FF6B35 0%, #8B5CF6 100%);
+  --gradient-hero-soft: linear-gradient(135deg, #fff5f5 0%, #fff9f0 25%, #f0fff4 50%, #f0f0ff 75%, #fff5fb 100%);
+  --gradient-rainbow-text: linear-gradient(90deg, #e30513 0%, #FF6B35 25%, #3B82F6 75%, #8B5CF6 100%);
   --shadow-warm:       0 4px 24px rgba(227, 5, 19, 0.20), 0 2px 8px rgba(255, 107, 53, 0.15);
   --shadow-rainbow:    0 4px 32px rgba(139, 92, 246, 0.18), 0 2px 8px rgba(232, 34, 43, 0.12);
 
@@ -102,6 +109,11 @@
   --z-modal:   30;
   --z-toast:   40;
   --z-nav:     50;
+
+  /* Header sticky y drawer móvil viven por encima de todo lo demás */
+  --z-header:          9999;
+  --z-drawer-backdrop: 10000;
+  --z-drawer-sheet:    10001;
 }
 
 /* ─── Custom Utilities ─────────────────────────────────── */
@@ -112,6 +124,15 @@
 
 @utility container-content {
   @apply mx-auto w-full max-w-screen-2xl;
+}
+
+@utility tracking-label {
+  letter-spacing: 0.2em;
+}
+
+@utility parallax-offset {
+  top: -40%;
+  height: 180%;
 }
 
 @utility section-gap {
